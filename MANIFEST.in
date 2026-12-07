@@ -1,0 +1,10 @@
+include README.md LICENSE THIRD_PARTY_NOTICES.md requirements.txt
+include eval.py eval_all.py
+recursive-include licenses *.txt
+recursive-include configs *.json
+recursive-include configs *.py *.txt
+recursive-include scripts *.sh
+recursive-include tools *.py
+recursive-include tests *.py
+recursive-include metadata *.npy
+recursive-include src/open_clip *.gz *.json

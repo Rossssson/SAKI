@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Training data, pretrained weights, and run artifacts
+data/
+checkpoints/
+logs/
+output/
+!metadata/*.npy

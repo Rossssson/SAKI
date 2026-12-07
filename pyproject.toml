@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "saki"
+version = "0.1.0"
+description = "Semantic-Aware Mask Distillation for Open-Vocabulary Dense Perception"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {file = "LICENSE"}
+dynamic = ["dependencies"]
+
+[project.scripts]
+saki-train = "training.main:main"
+saki-eval = "evaluation.eval:main"
+saki-eval-all = "evaluation.eval_all:main"
+
+[project.optional-dependencies]
+accelerate = ["xformers==0.0.23"]
+evaluation = ["mmcv==2.1.0", "mmengine==0.10.4", "mmsegmentation==1.2.2", "mmdet==3.3.0", "openpyxl==3.1.5"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+open_clip = ["*.gz", "model_configs/*.json", "eva_clip/*.gz", "eva_clip/model_configs/*.json"]
+
+[tool.setuptools]
+license-files = ["LICENSE", "licenses/*.txt", "THIRD_PARTY_NOTICES.md"]
