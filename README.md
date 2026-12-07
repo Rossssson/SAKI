@@ -1,10 +1,9 @@
 # [AAAI'27] <img src="assets/saki-icon.png" alt="SAKI icon" width="36" height="36"> SAKI: Semantic-Aware Mask Distillation for Open-Vocabulary Dense Perception
 
 [![SAKI framework](assets/fig_pipeline.png)](assets/fig_pipeline.pdf)
-[Paper](https://arxiv.org/abs/2612.06766)
 
-Official implementation of **SAKI: Semantic-Aware Mask Distillation for
-Open-Vocabulary Dense Perception**.
+Official implementation of [**SAKI: Semantic-Aware Mask Distillation for
+Open-Vocabulary Dense Perception**](https://arxiv.org/abs/2612.06766).
 
 ## Abstract
 Open-vocabulary dense perception tasks, including semantic segmentation and object detection, have been advanced by the success of vision-language models like CLIP. A prominent strategy to enhance fine-grained visual representations in this context is to apply self-distillation to the CLIP image encoder. However, existing self-distillation approaches often rely on randomly cropped regions to fine-tune the backbone model, which disrupts the object-centric semantic structure. This limitation weakens the model's ability to preserve consistent object semantics and thereby constrains its performance on dense perception tasks. In this paper, we address this limitation by introducing \textcolor{sakiblue}{\textbf{S}}emantic-\textcolor{sakiblue}{\textbf{A}}ware mas\textcolor{sakiblue}{\textbf{K}} d\textcolor{sakiblue}{\textbf{I}}stillation (\textcolor{sakiblue}{SAKI}), an unsupervised framework to fine-tune the CLIP image encoder with explicit object-level semantic optimization. Our approach leverages a vision foundation model (VFM) to generate semantic-aware region masks, which optimizes the dense features for object consistency through intra-region distillation from both CLIP and VFM representations. Moreover, a region-wise relational distillation is introduced to enforce semantic coherence within regions and clear separation across them, yielding dense visual representations with well-structured object-level semantics. Extensive experiments demonstrate that SAKI achieves new state-of-the-art performance across multiple open-vocabulary dense perception tasks. 
