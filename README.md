@@ -1,9 +1,31 @@
-# [AAAI'27] <img src="assets/saki-icon.png" alt="SAKI icon" width="36" height="36"> SAKI: Semantic-Aware Mask Distillation for Open-Vocabulary Dense Perception
+<div align="center">
 
-[![SAKI framework](assets/fig_pipeline.png)](assets/fig_pipeline.pdf)
+# <img src="assets/saki-icon.png" alt="" width="36" height="36"> SAKI: Semantic-Aware Mask Distillation for Open-Vocabulary Dense Perception
 
-Official implementation of [**SAKI: Semantic-Aware Mask Distillation for
-Open-Vocabulary Dense Perception**](https://arxiv.org/abs/2612.06766).
+
+[![Paper on arXiv](https://img.shields.io/badge/Paper-arXiv-red?style=flat-square&labelColor=444444)](https://arxiv.org/abs/2612.06766)
+[![ModelZoo on Hugging Face](https://img.shields.io/badge/ModelZoo-Hugging%20Face-FFD21E?style=flat-square&labelColor=444444)](https://huggingface.co/rosssssson/SAKI)
+[![AAAI Poster](https://img.shields.io/badge/Poster-AAAI-14532D?style=flat-square&labelColor=444444)](https://github.com/Kimsure/SAKI)
+
+✨ **AAAI 2027** ✨
+
+**Ruosen Liao<sup>1,2∗</sup> · Shuo Jin<sup>1,2∗</sup> · Siyue Yu<sup>1</sup> · Bingfeng Zhang<sup>3</sup> · Jimin Xiao<sup>1†</sup>**
+
+<sup>1</sup> Xi’an Jiaotong-Liverpool University<br>
+<sup>2</sup> University of Liverpool<br>
+<sup>3</sup> China University of Petroleum
+
+∗ Equal contribution · † Corresponding author
+
+</div>
+
+**SAKI** fine-tunes the CLIP image encoder without manual labels for open-vocabulary semantic segmentation and object detection. This repository provides the official implementation.
+
+- 🚀 **Semantic-aware masks** from a vision foundation model define the object regions used for distillation.
+- 🔍 **Insight:** **Intra-region distillation** uses features from both CLIP and the vision foundation model to keep representations consistent within each object. **Region-wise relational distillation** reinforces similarity within regions and separation across regions.
+- 📈 **State-of-the-art performance**: outperforms prior methods without post-processing, including zero-shot and downstream integration settings.
+
+[![Overview of the SAKI distillation framework](assets/fig_pipeline.png)](assets/fig_pipeline.png)
 
 ## Abstract
 Open-vocabulary dense perception tasks, including semantic segmentation and object detection, have been advanced by the success of vision-language models like CLIP. A prominent strategy to enhance fine-grained visual representations in this context is to apply self-distillation to the CLIP image encoder. However, existing self-distillation approaches often rely on randomly cropped regions to fine-tune the backbone model, which disrupts the object-centric semantic structure. This limitation weakens the model's ability to preserve consistent object semantics and thereby constrains its performance on dense perception tasks. In this paper, we address this limitation by introducing $\textcolor{#7799CC}{\textbf{S}}\text{emantic-}\textcolor{#7799CC}{\textbf{A}}\text{ware}$ $\text{mas}\textcolor{#7799CC}{\textbf{K}}$ $\text{d}\textcolor{#7799CC}{\textbf{I}}\text{stillation}$ ($\textcolor{#7799CC}{\text{SAKI}}$), an unsupervised framework to fine-tune the CLIP image encoder with explicit object-level semantic optimization. Our approach leverages a vision foundation model (VFM) to generate semantic-aware region masks, which optimizes the dense features for object consistency through intra-region distillation from both CLIP and VFM representations. Moreover, a region-wise relational distillation is introduced to enforce semantic coherence within regions and clear separation across them, yielding dense visual representations with well-structured object-level semantics. Extensive experiments demonstrate that SAKI achieves new state-of-the-art performance across multiple open-vocabulary dense perception tasks. 
